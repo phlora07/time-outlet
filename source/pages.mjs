@@ -1,4 +1,4 @@
-import {readFileSync,writeFileSync,readdirSync,rmSync,renameSync} from 'node:fs'
+import {cpSync,readFileSync,writeFileSync,readdirSync,rmSync,renameSync} from 'node:fs'
 const root='/time-outlet'
 for(const file of readdirSync('dist',{recursive:true})){
  if(!/\.(html|js)$/.test(file))continue
@@ -7,5 +7,6 @@ for(const file of readdirSync('dist',{recursive:true})){
  writeFileSync('dist/'+file,result)
 }
 writeFileSync('dist/.nojekyll','')
-rmSync('docs',{recursive:true,force:true})
-renameSync('dist','docs')
+rmSync('../docs',{recursive:true,force:true})
+renameSync('dist','../docs')
+for(const name of readdirSync('../docs')) cpSync('../docs/'+name,'../'+name,{recursive:true})
